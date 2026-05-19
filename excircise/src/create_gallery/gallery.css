@@ -1,0 +1,83 @@
+/* Reset căn lề cơ bản cho toàn bộ trang */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    color: #000;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Khung chứa các item ảnh */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -6px; /* Bù trừ khoảng cách padding của các item */
+}
+
+/* Mặc định cho màn hình LỚN HƠN 700px: Hiển thị 4 ảnh trên 1 dòng */
+.gallery-item {
+    padding: 6px;
+    width: 25%; /* 100% / 4 = 25% */
+}
+
+/* Tạo viền và khung cho từng bức ảnh giống như mẫu */
+.card {
+    border: 1px solid #ccc;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Phần chữ mô tả dưới mỗi ảnh */
+.desc {
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    background-color: #fff;
+    margin-top: auto; /* Giữ mô tả luôn nằm sát đáy khung */
+}
+
+/* Đoạn văn giải thích dưới cùng */
+.footer-text {
+    margin-top: 30px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =======================================================
+   MEDIA QUERIES (Xử lý giao diện đáp ứng theo yêu cầu)
+   ======================================================= */
+
+/* 1. Với các màn hình nhỏ hơn 700px: hiển thị 2 ảnh trên cùng một dòng */
+@media screen and (max-width: 700px) {
+    .gallery-item {
+        width: 50%; /* 100% / 2 = 50% */
+    }
+}
+
+/* 2. Với các màn hình nhỏ hơn 500px: hiển thị 1 ảnh trên một dòng (Xếp dọc) */
+@media screen and (max-width: 500px) {
+    .gallery-item {
+        width: 100%; /* Chiếm trọn vẹn 100% chiều rộng */
+    }
+}
